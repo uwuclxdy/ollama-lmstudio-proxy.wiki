@@ -31,11 +31,13 @@ Every setting is a CLI flag. Where a flag reads an environment variable too, the
 
 ## Native chat mode
 
-`--use-native-chat` routes every `/api/chat` request through LM Studio's `/api/v1/chat`; `--native-chat-streaming` routes only the streaming ones and leaves the rest on the v0 path. The native path is what gives per-event reasoning deltas, real streaming token stats, and [MCP integrations](MCP-Integrations). Its schema has no slot for `tools`, `tool_choice`, or `format`, so a request carrying any of them gets a `warning` field on the response naming what the proxy dropped.
+`--use-native-chat` routes every `/api/chat` request through LM Studio's `/api/v1/chat`. `--native-chat-streaming` routes the streaming ones only; the rest stay on the v0 path.
+
+The native path adds per-event reasoning deltas, real streaming token stats, [MCP integrations](MCP-Integrations). Its schema has no slot for `tools`, `tool_choice`, `format`: a request carrying any of them gets a `warning` field naming what the proxy dropped.
 
 ## Update check
 
-Startup fires one background call to the GitHub releases API for `uwuclxdy/ollama-lmstudio-proxy`, throttled by a cache file to once per 24h. A newer tag logs a `warn` line; a failure logs at `debug` and is otherwise ignored. There is no flag to disable it.
+One background call to the GitHub releases API on startup, throttled to once per 24h by a cache file. A newer tag logs at `warn`, a failure at `debug`. No flag disables it.
 
 ## Experimental flags
 
